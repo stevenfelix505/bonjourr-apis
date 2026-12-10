@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   update-font-list:
-    if: github.event_name == 'workflow_dispatch'
+    # change the 'github.repository' value below if you want to execute this workflow automatically
+    if: github.repository == 'stevenfelix505/bonjourr-apis' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
 
     steps:
