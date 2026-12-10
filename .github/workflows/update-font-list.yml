@@ -1,4 +1,4 @@
-name: Update font list from Fontsource
+name: Update font list from Google Fonts
 
 on:
   schedule:
@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   update-font-list:
-    if: github.event_name == 'workflow_dispatch'
+    # change the 'github.repository' value below if you want to execute this workflow automatically
+    if: github.repository == 'stevenfelix505/bonjourr-apis' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
 
     steps:
@@ -44,7 +45,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if [ -n "$(git status --porcelain)" ]; then
             git add services/assets/font_popularity.txt
-            git commit -m "chore: Update font list from Fontsource"
+            git commit -m "chore: Update font list from Google Fonts"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           else
             echo "No new font list updates to commit."
